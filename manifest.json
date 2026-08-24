@@ -1,0 +1,23 @@
+{
+  "name": "deepsearch",
+  "version": "1.0.0",
+  "displayName": "DeepSearch Capability",
+  "description": "Production-grade Antigravity-native DeepSearch capability. Reusable, evidence-grounded information acquisition engine with orthogonal query decomposition, 4-tier source credibility evaluation, claim-evidence ledgering, contradiction resolution, prompt-injection defense, and compact handoffs.",
+  "author": "Antigravity Team",
+  "category": "Research & Information Acquisition",
+  "main": "SKILL.md",
+  "compatibility": {
+    "antigravity": ">=1.0.0",
+    "platforms": ["windows", "linux", "macos"]
+  },
+  "subagents": [
+    "subagents/deepsearch-researcher.md",
+    "subagents/deepsearch-coordinator.md"
+  ],
+  "templates": [
+    "templates/evidence-package.md",
+    "templates/evidence-ledger.json",
+    "templates/contradiction-matrix.md",
+    "templates/deepsearch-handoff.md"
+  ]
+}

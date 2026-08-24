@@ -1,0 +1,12 @@
+{
+  "id": "deepsearch",
+  "name": "DeepSearch Capability",
+  "version": "1.0.0",
+  "description": "Production-grade Antigravity-native DeepSearch capability and information acquisition engine.",
+  "skills": [
+    {
+      "name": "deepsearch",
+      "path": "SKILL.md"
+    }
+  ]
+}

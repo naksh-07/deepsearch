@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DeepSearchEvidenceLedger",
+  "type": "object",
+  "required": [
+    "mission_id",
+    "timestamp",
+    "depth_tier",
+    "saturation_score",
+    "claims"
+  ],
+  "properties": {
+    "mission_id": {
+      "type": "string"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "depth_tier": {
+      "type": "string",
+      "enum": ["L0_QUICK", "L1_FOCUSED", "L2_DEEP", "L3_MAX"]
+    },
+    "saturation_score": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "synthesis_summary": {
+      "type": "string"
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "claim_id",
+          "statement",
+          "status",
+          "confidence_score",
+          "primary_sources"
+        ],
+        "properties": {
+          "claim_id": {
+            "type": "string",
+            "pattern": "^CLM-[0-9]{3}$"
+          },
+          "statement": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["VERIFIED", "PROBABLE", "CONTRADICTED", "UNVERIFIED"]
+          },
+          "confidence_score": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0
+          },
+          "exact_quote_or_signature": {
+            "type": "string"
+          },
+          "applicable_versions": {
+            "type": "string"
+          },
+          "environment_constraints": {
+            "type": "string"
+          },
+          "primary_sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["url", "title", "tier", "retrieved_date"],
+              "properties": {
+                "url": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "tier": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 4
+                },
+                "retrieved_date": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "contradiction_notes": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
